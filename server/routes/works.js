@@ -6,7 +6,7 @@ import upload, { uploadImage, deleteImage } from "../middleware/upload.js";
 
 const router = Router();
 const MAX = 8;
-const KINDS = ["3d", "ui"];
+const KINDS = ["3d", "ui", "graphics-design"];
 const wrap = (fn) => (req, res, next) => fn(req, res, next).catch(next);
 const txt = (b, k) => String(b[k] ?? "").trim();
 const notImages = (files) => files.some((f) => !f.mimetype.startsWith("image/"));
@@ -59,7 +59,7 @@ router.put("/:id", auth, validId, upload.array("images", MAX), wrap(async (req, 
 
   const title = txt(req.body, "title"), kind = txt(req.body, "kind"), link = txt(req.body, "link");
   if (!title) return res.status(400).json({ message: "Title is required" });
-  if (!KINDS.includes(kind)) return res.status(400).json({ message: "Choose 3D Model or UI Design" });
+  if (!KINDS.includes(kind)) return res.status(400).json({ message: "Choose 3D Model or UI Design or Graphics Gesigns" });
   if (badLink(link)) return res.status(400).json({ message: "Link must start with http:// or https://" });
 
   const added = await uploadAll(files);

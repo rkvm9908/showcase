@@ -58,7 +58,7 @@ export default function WorkForm({ item, onClose, onSaved, onAuthError }) {
   return (
     <div className="modal" onClick={onClose}>
       <form className="sheet wide" onClick={(e) => e.stopPropagation()} onSubmit={submit}>
-        <h3>{item ? "Edit" : "Add"} 3D model / UI design</h3>
+        <h3>{item ? "Edit" : "Add"} 3D model / UI design / Graphics Design</h3>
 
         <label>Title
           <input required value={f.title} onChange={set("title")} />
@@ -69,10 +69,11 @@ export default function WorkForm({ item, onClose, onSaved, onAuthError }) {
             <select value={f.kind} onChange={set("kind")}>
               <option value="ui">UI Design</option>
               <option value="3d">3D Model</option>
+              <option value="graphics-desgin">Graphics Design</option>
             </select>
           </label>
           <label>Tools (comma-la pirichu)
-            <input value={f.tools} onChange={set("tools")} placeholder="Figma, Blender" />
+            <input value={f.tools} onChange={set("tools")} placeholder="Figma, Blender, Photoshop" />
           </label>
         </div>
 
