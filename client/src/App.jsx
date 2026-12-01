@@ -8,20 +8,20 @@ import WorkForm from "./components/WorkForm";
 import { GitHubIcon, LinkedInIcon, BehanceIcon, MailIcon } from "./components/Icons";
 
 const fetchAll = () => Promise.all([api("/projects"), api("/certificates"), api("/works")]);
-const TITLES = { all: "Everything", projects: "Projects", certificates: "Certifications", "3d": "3D Models", ui: "UI Designs" };
+const TITLES = { all: "Everything", projects: "Projects", certificates: "Certifications", "3d": "3D Models", ui: "UI Designs", "graphics-design": "Graphics Designs" };
 const LABELS = { projects: "project", certificates: "certification", works: "design" };
-const NAV = ["all", "projects", "certificates", "3d", "ui"];
+const NAV = ["all", "projects", "certificates", "3d", "ui", "graphics-design"];
 
 // Works-a Card / Detail use panra fields-ku map pannurom
 const decorate = (w) => ({
   ...w,
   _type: "works",
-  category: w.kind === "3d" ? "3D Models" : "UI Designs",
+  category: w.kind === "3d" ? "3D Models" : w.kind === "graphics-design" ? "Graphics Designs" : "UI Designs",
   image: w.images?.[0]?.url || "",
   tech: w.tools || "",
 });
 const matches = (i, t) =>
-  t === "all" || (t === "3d" || t === "ui" ? i._type === "works" && i.kind === t : i._type === t);
+  t === "all" || (t === "3d" || t === "ui" || t === "graphics-design" ? i._type === "works" && i.kind === t : i._type === t);
 
 export default function App() {
   const [typeFilter, setTypeFilter] = useState("all");
@@ -164,7 +164,7 @@ export default function App() {
             <>
               <button className="primary" onClick={() => setEditing({ type: "projects", item: null })}>+ Project</button>
               <button className="primary" onClick={() => setEditing({ type: "certificates", item: null })}>+ Certification</button>
-              <button className="primary" onClick={() => setEditing({ type: "works", item: null })}>+ 3D / UI</button>
+              <button className="primary" onClick={() => setEditing({ type: "works", item: null })}>+ 3D / UI / Graphics Design</button>
             </>
           )}
         </div>
@@ -172,7 +172,7 @@ export default function App() {
         <section className="stats">
           <div className="stat glass"><b>{data.projects.length}</b><span>Projects</span></div>
           <div className="stat glass"><b>{data.certificates.length}</b><span>Certifications</span></div>
-          <div className="stat glass"><b>{data.works.length}</b><span>3D &amp; UI designs</span></div>
+          <div className="stat glass"><b>{data.works.length}</b><span>3D &amp; UI designs &amp; Graphics Designs</span></div>
         </section>
 
         <div className="chips">

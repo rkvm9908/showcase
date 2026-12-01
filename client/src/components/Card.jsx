@@ -1,6 +1,6 @@
 const labelOf = (type, item) =>
   type === "projects" ? "Project" : type === "certificates" ? "Certification"
-  : item.kind === "3d" ? "3D Model" : "UI Design";
+  : item.kind === "3d" ? "3D Model" : item.kind === "graphics-design" ? "Graphics Design" : "UI Design";
 
 export default function Card({ item, type, isAdmin, onOpen, onEdit, onDelete }) {
   const stop = (fn) => (e) => {

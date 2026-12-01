@@ -22,7 +22,7 @@ export default function DetailModal({ item, type, isAdmin, onClose, onEdit, onDe
 
   const label =
     type === "projects" ? "Project" : type === "certificates" ? "Certification"
-    : item.kind === "3d" ? "3D Model" : "UI Design";
+    : item.kind === "3d" ? "3D Model" : item.kind === "graphics-design" ? "Graphics Design" : "UI Design";
   const techs = (item.tech || "").split(",").map((t) => t.trim()).filter(Boolean);
   const added = new Date(item.createdAt).toLocaleDateString("en-IN", {
     day: "numeric", month: "short", year: "numeric",
