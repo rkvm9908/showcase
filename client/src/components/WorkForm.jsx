@@ -69,7 +69,7 @@ export default function WorkForm({ item, onClose, onSaved, onAuthError }) {
             <select value={f.kind} onChange={set("kind")}>
               <option value="ui">UI Design</option>
               <option value="3d">3D Model</option>
-              <option value="graphics-desgin">Graphics Design</option>
+              <option value="graphics-design">Graphics Design</option>
             </select>
           </label>
           <label>Tools (comma-la pirichu)
